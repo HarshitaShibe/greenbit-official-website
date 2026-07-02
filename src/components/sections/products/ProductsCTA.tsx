@@ -6,6 +6,7 @@ const BG = "#9FB39F";
 const TEXT    = "#0F2E25";
 const MUTED   = "#3D6B52";
 const BORDER  = "rgba(15,46,37,0.12)";
+const DARKBAR = "#5D7460"; // forest sage — lighter strip
 const JAKARTA = "'Plus Jakarta Sans', sans-serif";
 
 const SITE_URL = "https://greenbitsolutions.in";
@@ -25,10 +26,6 @@ const PRODUCT_LINKS = [
   { label: "Smart IoT Home Garden Robot",   to: "/products/home-garden-robot"  },
 ];
 
-// NOTE: replace remaining "#" hrefs below with real profile URLs once available.
-// They are also fed into the Organization JSON-LD "sameAs" array below,
-// which search engines use to connect your social profiles to this site.
-// Facebook removed per request.
 const SOCIAL_ICONS = [
   {
     label: "LinkedIn",
@@ -92,7 +89,7 @@ function ColHeading({ children }: { children: React.ReactNode }) {
       letterSpacing: "0.18em",
       textTransform: "uppercase" as const,
       color: MUTED,
-      margin: "0 0 16px 0",
+      margin: "0 0 12px 0",
       padding: 0,
     }}>
       {children}
@@ -100,10 +97,6 @@ function ColHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-// NOTE: whiteSpace defaults to "nowrap" for the tidy desktop look, but the
-// long product names need to be allowed to wrap on narrow screens — see the
-// ".gb-footer-links a { white-space: normal !important; }" mobile override
-// in the <style> block below (which beats this inline style at <=600px).
 function NavItem({
   children,
   href,
@@ -123,12 +116,12 @@ function NavItem({
         fontSize: "0.75rem",
         fontWeight: 400,
         color: TEXT,
-        lineHeight: 1.45,
+        lineHeight: 1.4,
         textDecoration: "none",
         display: "inline-block",
         whiteSpace: "nowrap",
         transition: "opacity 0.18s ease",
-        padding: "2px 0",
+        padding: "1px 0",
       }}
       onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.5"; }}
       onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
@@ -143,7 +136,7 @@ const staticTextStyle: React.CSSProperties = {
   fontSize: "0.75rem",
   fontWeight: 400,
   color: TEXT,
-  lineHeight: 1.45,
+  lineHeight: 1.4,
   cursor: "default",
   userSelect: "none" as const,
 };
@@ -154,7 +147,7 @@ const colListStyle: React.CSSProperties = {
   padding: 0,
   display: "flex",
   flexDirection: "column",
-  gap: "8px",
+  gap: "6px",
   alignItems: "flex-start",
 };
 
@@ -170,8 +163,6 @@ export default function Footer() {
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  // Floating button should only appear once the footer is actually in view —
-  // showing it everywhere else on the page is pointless.
   const footerRef = useRef<HTMLElement>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   useEffect(() => {
@@ -200,115 +191,46 @@ export default function Footer() {
       <meta itemProp="name" content="Greenbit Solutions" />
       <meta itemProp="url" content={SITE_URL} />
 
-      {/* Wider container so the link grid has more room to breathe — fixes
-          product names wrapping / column feeling compressed on product pages */}
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(20px, 5vw, 80px)" }}>
 
-        {/* ── Brand + contact (left) + link columns (right) ── */}
+        {/* ── Brand (left) + link columns incl. Contact (right) ── */}
         <div
           className="gb-footer-outer"
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 2fr",
-            gap: "clamp(28px, 4vw, 48px)",
-            paddingTop: "12px",
-            paddingBottom: "16px",
+            gridTemplateColumns: "auto 1fr",
+            gap: "clamp(64px, 7vw, 110px)",
+            paddingTop: "clamp(22px, 3vw, 40px)",
+            paddingBottom: "clamp(18px, 2.5vw, 32px)",
             alignItems: "start",
           }}
         >
 
-          {/* LEFT — Brand + Contact */}
-          <div className="gb-footer-brand" style={{ display: "flex", flexDirection: "column" }}>
+          {/* LEFT — logo + socials only */}
+          <div
+            className="gb-footer-logowrap"
+            style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", transform: "translateX(-10px)" }}
+          >
             <Link
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              style={{ display: "inline-block", marginBottom: "6px" }}
+              style={{ display: "inline-block" }}
             >
               <img
                 className="gb-footer-logo"
                 src="/logo.png"
                 alt="Greenbit Solutions logo"
                 itemProp="logo"
-                width={180}
-                height={180}
+                width={140}
+                height={140}
                 loading="lazy"
-                style={{ height: "clamp(96px, 14vw, 180px)", width: "auto", objectFit: "contain", display: "block", marginTop: "clamp(-40px, -5vw, -56px)" }}
+                style={{ height: "clamp(104px, 12vw, 160px)", width: "auto", objectFit: "contain", display: "block", marginTop: "clamp(-52px, -6.5vw, -72px)" }}
               />
             </Link>
 
-            <address
-              className="gb-footer-address"
-              style={{
-                fontStyle: "normal",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-                alignItems: "flex-start",
-                marginTop: "clamp(-20px, -2vw, -32px)",
-                marginLeft: "4px",
-              }}
-            >
-              <span
-                style={{
-                  ...staticTextStyle,
-                  color: MUTED,
-                  lineHeight: 1.6,
-                  maxWidth: "270px",
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "6px",
-                }}
-                itemProp="address"
-                itemScope
-                itemType="https://schema.org/PostalAddress"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
-                  style={{ flexShrink: 0, marginTop: "3px" }}
-                >
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span>
-                  <span itemProp="streetAddress">196G, Second Floor, F-Block Sector 57</span>,{" "}
-                  <span itemProp="addressLocality">Gurugram</span>,{" "}
-                  <span itemProp="addressRegion">Haryana</span> –{" "}
-                  <span itemProp="postalCode">122001</span>
-                  <br />
-                  <span itemProp="addressCountry">India</span>
-                </span>
-              </span>
-              <NavItem href="mailto:info@greenbitsolutions.in">
-                <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0 }}>
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m22 6-10 7L2 6" />
-                  </svg>
-                  <span itemProp="email">info@greenbitsolutions.in</span>
-                </span>
-              </NavItem>
-              <NavItem href="tel:+919467424674">
-                <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0 }}>
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
-                  </svg>
-                  <span itemProp="telephone">+91 9467424674</span>
-                </span>
-              </NavItem>
-            </address>
-
-            {/* Social icons — sit directly under the phone number */}
             <div
               className="gb-footer-social"
-              style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "16px", marginLeft: "4px" }}
+              style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "clamp(-26px, -3.2vw, -16px)" }}
             >
               {SOCIAL_ICONS.map((s) => (
                 <a
@@ -322,8 +244,8 @@ export default function Footer() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "36px",
-                    height: "36px",
+                    width: "34px",
+                    height: "34px",
                     borderRadius: "50%",
                     border: `1px solid ${BORDER}`,
                     color: MUTED,
@@ -349,23 +271,81 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* RIGHT — Company · Products · Legal */}
+          {/* RIGHT — Contact · Company · Products · Legal, all aligned in one row */}
           <nav
             className="gb-footer-links"
             aria-label="Footer"
             style={{
               display: "grid",
-              // fr-based so the available width is divided evenly, with
-              // Products getting a bit more room for its longer labels.
-              gridTemplateColumns: "1fr 1.4fr 1fr",
-              columnGap: "clamp(24px, 3vw, 56px)",
-              rowGap: "28px",
+              gridTemplateColumns: "auto auto auto auto",
+              columnGap: "clamp(36px, 4vw, 48px)",
+              rowGap: "20px",
               alignItems: "start",
-              marginTop: "clamp(20px, 3vw, 32px)",
             }}
           >
+            {/* Contact — text is flush-left, no leading icons, so it lines up
+                with the Company / Products / Legal columns beside it. */}
+            <div className="gb-footer-contact-col" style={{marginLeft: 0 }}>
+              <ColHeading>Contact</ColHeading>
+              <address
+                className="gb-footer-address"
+                style={{
+                  fontStyle: "normal",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                  alignItems: "flex-start",
+                }}
+              >
+                <span
+                  style={{
+                    ...staticTextStyle,
+                    color: TEXT,
+                    lineHeight: 1.45,
+                    maxWidth: "240px",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "6px",
+                    marginTop: "6px",
+                  }}
+                  itemProp="address"
+                  itemScope
+                  itemType="https://schema.org/PostalAddress"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0, marginTop: "0px" }}>
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>
+                    <span itemProp="streetAddress">196G, Second Floor, F-Block Sector 57</span>,{" "}
+                    <span itemProp="addressLocality">Gurugram</span>,{" "}
+                    <span itemProp="addressRegion">Haryana</span> –{" "}
+                    <span itemProp="postalCode">122001</span>,{" "}
+                    <span itemProp="addressCountry">India</span>
+                  </span>
+                </span>
+                <NavItem href="mailto:info@greenbitsolutions.in">
+                  <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0 }}>
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 6-10 7L2 6" />
+                    </svg>
+                    <span itemProp="email">info@greenbitsolutions.in</span>
+                  </span>
+                </NavItem>
+                <NavItem href="tel:+919467424674">
+                  <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0 }}>
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                    <span itemProp="telephone">+91 9467424674</span>
+                  </span>
+                </NavItem>
+              </address>
+            </div>
+
             {/* Company */}
-            <div>
+            <div style={{ marginLeft: "-20px" }}>
               <ColHeading>Company</ColHeading>
               <ul style={colListStyle} className="gb-footer-collist">
                 {COMPANY_LINKS.map((link) => (
@@ -402,24 +382,31 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* ── Bottom bar — enterprise style ── */}
+      </div>{/* /max-width container */}
+
+      {/* ── Bottom bar — full-width darker strip ── */}
+      <div
+        className="gb-footer-bottom"
+        style={{ background: DARKBAR, borderTop: `1px solid rgba(15,46,37,0.16)` }}
+      >
         <div
-          className="gb-footer-bottom"
+          className="gb-footer-bottom-inner"
           style={{
-            borderTop: `1px solid ${BORDER}`,
-            minHeight: "73px",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            minHeight: "60px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: "12px 0",
+            padding: "16px clamp(20px, 5vw, 80px)",
           }}
         >
           <span
             className="gb-footer-copy"
             style={{
               fontFamily: JAKARTA,
-              fontSize: "0.78rem",
-              color: MUTED,
+              fontSize: "0.8rem",
+              color: "rgba(244,246,241,0.9)",
               cursor: "default",
               userSelect: "none" as const,
               whiteSpace: "nowrap",
@@ -429,11 +416,9 @@ export default function Footer() {
             © {new Date().getFullYear()} Greenbit Solutions. All rights reserved.
           </span>
         </div>
-
       </div>
 
-      {/* Floating back-to-top button — detached from the footer, fixed to
-          the viewport corner, only visible once the page has scrolled */}
+      {/* Floating back-to-top button */}
       <button
         type="button"
         onClick={scrollToTop}
@@ -479,36 +464,33 @@ export default function Footer() {
       {/* Responsive */}
       <style>{`
         @media (max-width: 1024px) {
-          .gb-footer-outer { grid-template-columns: 1fr !important; gap: 36px !important; }
-          .gb-footer-links { grid-template-columns: 1fr 1fr !important; column-gap: 32px !important; row-gap: 28px !important; justify-content: start !important; }
+          .gb-footer-outer { grid-template-columns: 1fr !important; gap: 26px !important; }
+          .gb-footer-links { grid-template-columns: 1fr 1fr !important; column-gap: 32px !important; row-gap: 26px !important; justify-content: start !important; }
+          .gb-footer-contact-col { margin-left: 0 !important; }
         }
 
         @media (max-width: 600px) {
-          .gb-footer-outer { grid-template-columns: 1fr !important; padding-top: 32px !important; padding-bottom: 28px !important; gap: 28px !important; }
+          .gb-footer-outer { grid-template-columns: 1fr !important; padding-top: 24px !important; padding-bottom: 20px !important; gap: 22px !important; }
 
-          /* Long product names ("NBA / NAAC Evaluation & Visualization
-             Framework") were getting clipped because NavItem's inline
-             whiteSpace:nowrap held even inside a squeezed 2-col grid.
-             Stack every footer section full-width and let text wrap. */
+          /* Long product names still need to wrap on narrow screens */
           .gb-footer-links {
             grid-template-columns: 1fr !important;
-            row-gap: 30px !important;
+            row-gap: 22px !important;
           }
           .gb-footer-navlink,
           .gb-footer-address span,
           .gb-footer-collist span {
             white-space: normal !important;
           }
-          .gb-footer-collist { gap: 11px !important; }
-          .gb-footer-navlink { line-height: 1.5 !important; }
+          .gb-footer-collist { gap: 9px !important; }
+          .gb-footer-navlink { line-height: 1.45 !important; }
 
-          .gb-footer-logo { height: clamp(72px, 22vw, 110px) !important; margin-top: 0 !important; }
-          .gb-footer-address { margin-top: 14px !important; }
-          .gb-footer-brand .gb-footer-social { justify-content: flex-start !important; margin-top: 18px !important; }
+          .gb-footer-logo { height: clamp(90px, 26vw, 132px) !important; margin-top: 0 !important; }
+          .gb-footer-logowrap .gb-footer-social { justify-content: flex-start !important; margin-top: 14px !important; }
 
-          .gb-footer-bottom {
+          .gb-footer-bottom-inner {
             min-height: auto !important;
-            padding: 20px 0 24px !important;
+            padding: 14px clamp(16px, 5vw, 24px) !important;
           }
           .gb-footer-copy { white-space: normal !important; text-align: center !important; }
 
