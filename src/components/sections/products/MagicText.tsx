@@ -1,0 +1,61 @@
+"use client";
+
+import * as React from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+
+export interface MagicTextProps {
+  text: string;
+  className?: string;
+}
+
+interface WordProps {
+  children: string;
+  progress: any;
+  range: number[];
+}
+
+const Word: React.FC<WordProps> = ({ children, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.35, 1]);
+
+  return (
+    <span className="relative mr-[0.25em]">
+      <span className="absolute opacity-15">{children}</span>
+      <motion.span style={{ opacity }}>
+        {children}
+      </motion.span>
+    </span>
+  );
+};
+
+export const MagicText: React.FC<MagicTextProps> = ({
+  text,
+  className = "",
+}) => {
+  const container = useRef<HTMLParagraphElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: container,
+    offset: ["start 0.98", "start 0.15"],
+  });
+
+  const words = text.split(" ");
+
+  return (
+    <p
+      ref={container}
+      className={`flex flex-wrap items-center justify-center text-center leading-[1.7] ${className}`}
+    >
+      {words.map((word, i) => {
+        const start = i / words.length;
+        const end = start + 1 / words.length;
+
+        return (
+          <Word key={i} progress={scrollYProgress} range={[start, end]}>
+            {word}
+          </Word>
+        );
+      })}
+    </p>
+  );
+};
