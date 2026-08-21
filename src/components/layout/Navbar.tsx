@@ -15,7 +15,7 @@ const NAV_LINKS: NavLink[] = [
   { label: "Contact Us", to: "/contact",    kind: "route"   },  // → opens /contact page
 ];
 
-const DARK_HERO_ROUTES = ["/"];
+const DARK_HERO_ROUTES = ["/", "/about"];
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -83,6 +83,8 @@ export default function Navbar() {
   const hrefFor = (link: NavLink) =>
     link.kind === "route" ? link.to : `/#${link.to}`;
 
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
   // Active-link detection.
   // Route links: active on exact match or nested path.
   // Section link ("Products"): NOT active by default just for being on the
@@ -100,6 +102,14 @@ export default function Navbar() {
   // ---- Premium sage/emerald palette (muted, not bright startup-green) ----
   const TEXT_DARK  = "#21352B"; // softened from #1e3a2e
   const TEXT_LIGHT = "rgba(255,255,255,0.92)"; // brighter for readability over dark hero
+
+  // Mobile hamburger theming: on /about the hero behind the capsule is
+  // light, so the button flips to a white circle with dark lines; every
+  // other page keeps the brand-green circle with white lines.
+  const isAboutPage     = pathname === "/about";
+  const hamburgerBg     = isAboutPage ? "#FFFFFF" : TEXT_DARK;
+  const hamburgerIcon   = isAboutPage ? TEXT_DARK : "#FFFFFF";
+  const hamburgerBorder = isAboutPage ? "1px solid rgba(33,53,43,0.12)" : "1px solid rgba(255,255,255,0.14)";
 
   const SOLID_GLASS: React.CSSProperties = {
     background:       "rgba(244,246,241,0.45)", // properly translucent — see the page through it
@@ -177,7 +187,7 @@ export default function Navbar() {
             }}
           >
             <img
-              src="/logo.png"
+              src={pathname === "/about" ? "/logo_lighter.png" : "/logo.png"}
               alt="Greenbit Solutions"
               style={{ height: "150px", width: "auto", objectFit: "contain" }}
             />
@@ -270,26 +280,80 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Mobile / tablet hamburger */}
+          {/* Mobile / tablet hamburger — a filled circle so it reads as a
+              real tappable control, themed per-page: white circle + dark
+              lines on /about, brand-green circle + white lines elsewhere. */}
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 lg:hidden"
-            style={{ color: darkText ? TEXT_DARK : "#ffffff", marginLeft: "auto", pointerEvents: "auto" }}
+            className="flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 lg:hidden"
+            style={{
+              color:         hamburgerIcon,
+              background:    hamburgerBg,
+              border:        hamburgerBorder,
+              boxShadow:     isAboutPage
+                ? "0 2px 10px rgba(15,46,37,0.12)"
+                : "0 4px 14px rgba(15,46,37,0.28)",
+              marginLeft:    "auto",
+              pointerEvents: "auto",
+            }}
           >
             {menuOpen ? (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
                 <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
                 <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             )}
           </button>
         </nav>
       </header>
+
+      {/* Floating "back to top / home" button — appears the moment the logo
+          fades out (same `scrolled` flag drives both), so it fills the gap
+          left by the logo instead of only showing up near the footer. */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        title="Back to top"
+        className="gb-nav-scroll-top-fab"
+        style={{
+          position:      "fixed",
+          right:         "24px",
+          bottom:        "24px",
+          zIndex:        50,
+          display:       "flex",
+          alignItems:    "center",
+          justifyContent:"center",
+          width:         "44px",
+          height:        "44px",
+          borderRadius:  "50%",
+          border:        `1px solid ${TEXT_DARK}`,
+          background:    TEXT_DARK,
+          color:         "#F4F6F1",
+          cursor:        "pointer",
+          padding:       0,
+          boxShadow:     "0 4px 14px rgba(15,46,37,0.25)",
+          opacity:       scrolled ? 1 : 0,
+          transform:     scrolled ? "translateY(0) scale(1)" : "translateY(8px) scale(0.9)",
+          pointerEvents: scrolled ? "auto" : "none",
+          transition:    "opacity 0.25s ease, transform 0.25s ease, background 0.2s ease",
+        }}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLElement).style.background = "#3D6B52";
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLElement).style.background = TEXT_DARK;
+        }}
+      >
+        <svg className="gb-nav-scroll-top-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </button>
 
       {/* Mobile / tablet drawer */}
       {menuOpen && (
@@ -330,6 +394,13 @@ export default function Navbar() {
           </ul>
         </div>
       )}
+
+      <style>{`
+        @media (max-width: 600px) {
+          .gb-nav-scroll-top-fab  { right: 14px !important; bottom: 14px !important; width: 34px !important; height: 34px !important; }
+          .gb-nav-scroll-top-icon { width: 13px !important; height: 13px !important; }
+        }
+      `}</style>
     </>
   );
 }

@@ -198,7 +198,7 @@ function PageStyles() {
 
       /* ── Tablet & down: hero fills one full introductory screen, content centered ── */
       @media (max-width: 1024px) {
-        .careers-hero { min-height: 100svh; }
+        .careers-hero { min-height: calc(100svh + ${OV}px); }
         .careers-hero-inner { padding: 120px 32px 80px; margin: 0; }
       }
       @media (max-width: 768px) {

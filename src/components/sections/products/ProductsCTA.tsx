@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
@@ -29,7 +28,7 @@ const PRODUCT_LINKS = [
 const SOCIAL_ICONS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/greenbitsolutions",
+    href: "https://www.linkedin.com/company/greenbit-solutions",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -161,24 +160,8 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const footerRef = useRef<HTMLElement>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  useEffect(() => {
-    const node = footerRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setShowScrollTop(entry.isIntersecting),
-      { threshold: 0 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <footer
-      ref={footerRef}
       role="contentinfo"
       itemScope
       itemType="https://schema.org/Organization"
@@ -345,7 +328,7 @@ export default function Footer() {
             </div>
 
             {/* Company */}
-            <div style={{ marginLeft: "-20px" }}>
+            <div className="gb-footer-company-col" style={{ marginLeft: "-20px" }}>
               <ColHeading>Company</ColHeading>
               <ul style={colListStyle} className="gb-footer-collist">
                 {COMPANY_LINKS.map((link) => (
@@ -394,10 +377,12 @@ export default function Footer() {
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
-            minHeight: "60px",
+            minHeight: "84px",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
+            gap: "6px",
             padding: "16px clamp(20px, 5vw, 80px)",
           }}
         >
@@ -415,51 +400,39 @@ export default function Footer() {
           >
             © {new Date().getFullYear()} Greenbit Solutions. All rights reserved.
           </span>
+          <span
+            className="gb-footer-credit"
+            style={{
+              fontFamily: JAKARTA,
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              color: "rgba(244,246,241,0.9)",
+              cursor: "default",
+              userSelect: "none" as const,
+              whiteSpace: "nowrap",
+              textAlign: "center",
+            }}
+          >
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://www.linkedin.com/in/harshita-shibe-a53488327/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "inherit",
+                fontSize: "inherit",
+                fontWeight: "inherit",
+                textDecoration: "none",
+                transition: "opacity 0.18s ease",
+              }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.7"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+            >
+              Harshita
+            </a>
+          </span>
         </div>
       </div>
-
-      {/* Floating back-to-top button */}
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        title="Back to top"
-        className="gb-scroll-top-fab"
-        style={{
-          position: "fixed",
-          right: "24px",
-          bottom: "24px",
-          zIndex: 50,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "44px",
-          height: "44px",
-          borderRadius: "50%",
-          border: `1px solid ${TEXT}`,
-          background: TEXT,
-          color: BG,
-          cursor: "pointer",
-          padding: 0,
-          boxShadow: "0 4px 14px rgba(15,46,37,0.25)",
-          opacity: showScrollTop ? 1 : 0,
-          transform: showScrollTop ? "translateY(0) scale(1)" : "translateY(8px) scale(0.9)",
-          pointerEvents: showScrollTop ? "auto" : "none",
-          transition: "opacity 0.25s ease, transform 0.25s ease, background 0.2s ease",
-        }}
-        onMouseEnter={(e) => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.background = MUTED;
-        }}
-        onMouseLeave={(e) => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.background = TEXT;
-        }}
-      >
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <polyline points="18 15 12 9 6 15" />
-        </svg>
-      </button>
 
       {/* Responsive */}
       <style>{`
@@ -467,6 +440,7 @@ export default function Footer() {
           .gb-footer-outer { grid-template-columns: 1fr !important; gap: 26px !important; }
           .gb-footer-links { grid-template-columns: 1fr 1fr !important; column-gap: 32px !important; row-gap: 26px !important; justify-content: start !important; }
           .gb-footer-contact-col { margin-left: 0 !important; }
+          .gb-footer-company-col { margin-left: 0 !important; }
         }
 
         @media (max-width: 600px) {
@@ -475,8 +449,10 @@ export default function Footer() {
           /* Long product names still need to wrap on narrow screens */
           .gb-footer-links {
             grid-template-columns: 1fr !important;
-            row-gap: 22px !important;
+            row-gap: 28px !important;
           }
+          .gb-footer-contact-col { margin-left: 0 !important; }
+          .gb-footer-company-col { margin-left: 0 !important; }
           .gb-footer-navlink,
           .gb-footer-address span,
           .gb-footer-collist span {
@@ -493,8 +469,7 @@ export default function Footer() {
             padding: 14px clamp(16px, 5vw, 24px) !important;
           }
           .gb-footer-copy { white-space: normal !important; text-align: center !important; }
-
-          .gb-scroll-top-fab { right: 16px !important; bottom: 16px !important; width: 40px !important; height: 40px !important; }
+          .gb-footer-credit { white-space: normal !important; text-align: center !important; }
         }
       `}</style>
     </footer>

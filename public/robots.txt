@@ -11,6 +11,8 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent
+
 User-agent: ChatGPT-User
 Allow: /
 

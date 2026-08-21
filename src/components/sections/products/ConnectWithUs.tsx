@@ -84,10 +84,20 @@ export default function ConnectWithUs() {
       <style>{`
         .gb-cwu-grid { transform: none; }
         @media (min-width: 768px) { .gb-cwu-grid { transform: translateY(39px); } }
+
+        .gb-cwu-kicker { letter-spacing: 0.2em; font-size: 0.68rem; }
+        @media (max-width: 480px) {
+          .gb-cwu-kicker { letter-spacing: 0.1em; font-size: 0.62rem; }
+          .gb-cwu-grid { gap: 28px !important; }
+          .gb-cwu-textarea { min-height: 96px; }
+        }
+        @media (max-width: 640px) {
+          .gb-cwu-card { min-height: unset !important; padding: clamp(28px, 7vw, 48px) !important; }
+        }
       `}</style>
 
       <div
-        className="relative mx-auto overflow-hidden"
+        className="gb-cwu-card relative mx-auto overflow-hidden"
         style={{
           background: "#43574C",
           minHeight: "500px",
@@ -115,12 +125,10 @@ export default function ConnectWithUs() {
           {/* LEFT — info */}
           <div>
             <p
-              className="uppercase mb-4"
+              className="uppercase mb-4 gb-cwu-kicker"
               style={{
                 fontFamily: JAKARTA,
-                fontSize: "0.68rem",
                 fontWeight: 600,
-                letterSpacing: "0.2em",
                 color: "#97AD9B",
               }}
             >
@@ -200,7 +208,7 @@ export default function ConnectWithUs() {
               rows={3}
               maxLength={MAX_MESSAGE}
               disabled={sending}
-              className="px-4 py-2.5 focus:outline-none placeholder:text-[rgba(242,243,239,0.45)] resize-y"
+              className="gb-cwu-textarea px-4 py-2.5 focus:outline-none placeholder:text-[rgba(242,243,239,0.45)] resize-y"
               style={{ ...inputStyle, borderRadius: "16px", lineHeight: 1.55 }}
             />
 
