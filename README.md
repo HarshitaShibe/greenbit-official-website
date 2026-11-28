@@ -1,18 +1,43 @@
-# Greenbit Solutions — Official Website
+<div align="center">
 
-The official website for **Greenbit Solutions**, a Gurugram-based company that builds AI solutions and runs sustainability work and research.
+<h1>Greenbit Solutions — Official Website</h1>
 
-Live site: [greenbitsolutions.in](https://greenbitsolutions.in)
+<p><em>Engineering intelligence for sustainable impact.</em></p>
 
-Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, animated with **Framer Motion / GSAP**, and rendered with **Three.js / OGL** shader visuals. Contact forms go to PHP handlers on Hostinger.
+<p>
+  <a href="https://greenbitsolutions.in"><img src="https://img.shields.io/badge/website-live-2F5D45?style=flat&logo=googlechrome&logoColor=white" alt="Website" /></a>
+  <img src="https://img.shields.io/badge/React-19.2-087EA4?style=flat&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-8.0-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Three.js-0.184-000000?style=flat&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/deployed_on-Hostinger-673DE6?style=flat&logo=hostinger&logoColor=white" alt="Hostinger" />
+  <img src="https://img.shields.io/badge/license-proprietary-555555?style=flat" alt="License" />
+</p>
 
-> 🎓 As an **SDE Intern at Greenbit Solutions**, I did this official company website end to end: the **UI/UX design**, the **development**, **SEO & GEO**, and **deployment** to production.
+<p>
+  <a href="https://greenbitsolutions.in">Live Site</a> &nbsp;•&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;•&nbsp;
+  <a href="#getting-started">Getting Started</a> &nbsp;•&nbsp;
+  <a href="#deployment-hostinger">Deployment</a> &nbsp;•&nbsp;
+  <a href="#designed--developed-by">Author</a>
+</p>
 
-![Greenbit Solutions — Home](docs/screenshots/home.webp)
+</div>
 
 ---
 
-## ✨ Features
+The official website for **Greenbit Solutions**, a Gurugram-based company that builds AI solutions and runs sustainability work and research.
+
+Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, animated with **Framer Motion / GSAP**, and rendered with **Three.js / OGL** shader visuals. Contact forms go to PHP handlers on Hostinger.
+
+> As an **SDE Intern at Greenbit Solutions**, I did this official company website end to end: the **UI/UX design**, the **development**, **SEO & GEO**, and **deployment** to production.
+
+<p align="center"><img src="docs/screenshots/home.webp" alt="Greenbit Solutions home page" width="100%" /></p>
+
+---
+
+## Features
 
 - **Cinematic hero** with a video background, a fallback image and a typewriter headline
 - **Editorial product showcase**: an animated products section, an ecosystem artwork, an ambient shader field, a ticker and reveal-on-scroll effects
@@ -30,7 +55,7 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Home
 
@@ -56,7 +81,7 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Tools |
 |---|---|
@@ -70,7 +95,7 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── public/
@@ -116,7 +141,7 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 **Prerequisites:** Node.js 20+ and npm
 
@@ -145,7 +170,7 @@ npm run dev
 
 ---
 
-## 📦 Deployment (Hostinger)
+## Deployment (Hostinger)
 
 1. Run `npm run build`.
 2. Upload the **contents** of `dist/` to `public_html/`. The PHP handlers and `.htaccess` are copied there from `public/`.
@@ -165,11 +190,11 @@ SMTP_PASS   = '<your-mailbox-password>'
 TO_EMAIL    = 'info@yourdomain.com'
 ```
 
-> ⚠️ **Never commit real SMTP credentials.** Keep them only on the server, for example in a `config.php` outside version control (add it to `.gitignore`) or in environment variables. Once the site is live, set `ALLOWED_ORIGIN` to your own domain instead of `*`.
+> **Important:** **Never commit real SMTP credentials.** Keep them only on the server, for example in a `config.php` outside version control (add it to `.gitignore`) or in environment variables. Once the site is live, set `ALLOWED_ORIGIN` to your own domain instead of `*`.
 
 ---
 
-## 🔍 SEO & GEO
+## SEO & GEO
 
 Call `useSEO()` **once per route-level page**, never inside child sections:
 
@@ -189,18 +214,19 @@ Whenever you add a new route, update `public/sitemap.xml` too.
 
 ---
 
-## 🏢 About Greenbit Solutions
+## About Greenbit Solutions
 
 Greenbit Solutions builds intelligent systems that simplify complexity, automate operations and create measurable impact. Its work spans education, sustainability, infrastructure and AI.
 
-📍 196G, Second Floor, F-Block, Sector 57, Gurugram, Haryana 122001, India
-✉️ [info@greenbitsolutions.in](mailto:info@greenbitsolutions.in)
+**Address:** 196G, Second Floor, F-Block, Sector 57, Gurugram, Haryana 122001, India  
+**Email:** [info@greenbitsolutions.in](mailto:info@greenbitsolutions.in)
 
 ---
 
-## 👩‍💻 Designed & Developed by
+## Designed & Developed by
 
-**Harshita Shibe**, SDE Intern at Greenbit Solutions · [LinkedIn](https://www.linkedin.com/in/harshita-shibe-a53488327/)
+**Harshita Shibe**, SDE Intern at Greenbit Solutions  
+[LinkedIn](https://www.linkedin.com/in/harshita-shibe-a53488327/)
 
 I designed, developed and deployed this official website on my own during my internship:
 
@@ -211,4 +237,4 @@ I designed, developed and deployed this official website on my own during my int
 
 ---
 
-© Greenbit Solutions. All rights reserved.
+<p align="center"><sub>© Greenbit Solutions. All rights reserved.</sub></p>
