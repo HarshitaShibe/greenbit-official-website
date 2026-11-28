@@ -1,12 +1,12 @@
 # Greenbit Solutions — Official Website
 
-The marketing website for **Greenbit Solutions**, a Gurugram-based company that builds AI solutions and runs sustainability work and research.
+The official website for **Greenbit Solutions**, a Gurugram-based company that builds AI solutions and runs sustainability work and research.
 
 Live site: [greenbitsolutions.in](https://greenbitsolutions.in)
 
 Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, animated with **Framer Motion / GSAP**, and rendered with **Three.js / OGL** shader visuals. Contact forms go to PHP handlers on Hostinger.
 
-> 🎓 I designed and built this website end to end as a **Frontend Development Intern at Greenbit Solutions**.
+> 🎓 As an **SDE Intern at Greenbit Solutions**, I did this official company website end to end: the **UI/UX design**, the **development**, **SEO & GEO**, and **deployment** to production.
 
 ![Greenbit Solutions — Home](docs/screenshots/home.webp)
 
@@ -22,7 +22,9 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
   - Smart IoT Home Garden Robot
 - **Company pages**: About Us, Industries, Careers, Contact
 - **Contact form** that sends email through PHPMailer over SMTP
-- **SEO built in**: a per-route `useSEO` hook for title, meta, Open Graph and JSON-LD, plus `sitemap.xml` and `robots.txt`
+- **SEO**: a per-route `useSEO` hook for title, meta description, canonical, Open Graph and keywords, plus `sitemap.xml` and `robots.txt`
+- **GEO (Generative Engine Optimization)**: Schema.org JSON-LD structured data (`Organization`, `SoftwareApplication`, `AboutPage`, `ContactPage`, `WebPage`), and a `robots.txt` that allows AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended) so AI search tools can cite the brand in their answers
+- **UI/UX**: a custom design system with a muted sage and emerald palette, editorial layouts, a frosted-glass navigation bar, micro-interactions and a fully responsive design
 - **Production `.htaccess`**: the SPA routing fallback, gzip compression, browser caching and security headers
 - Responsive layout with a frosted-glass navbar and scroll-spy
 
@@ -167,7 +169,7 @@ TO_EMAIL    = 'info@yourdomain.com'
 
 ---
 
-## 🔍 SEO
+## 🔍 SEO & GEO
 
 Call `useSEO()` **once per route-level page**, never inside child sections:
 
@@ -183,6 +185,8 @@ useSEO({
 
 Whenever you add a new route, update `public/sitemap.xml` too.
 
+**GEO:** give each page JSON-LD structured data through the `jsonLd` field, so generative engines (ChatGPT, Perplexity, Claude, Google AI Overviews) can understand the company and its products and cite them correctly. The AI crawler rules are in `public/robots.txt`.
+
 ---
 
 ## 🏢 About Greenbit Solutions
@@ -196,9 +200,14 @@ Greenbit Solutions builds intelligent systems that simplify complexity, automate
 
 ## 👩‍💻 Designed & Developed by
 
-**Harshita Shibe**, Frontend Development Intern at Greenbit Solutions · [LinkedIn](https://www.linkedin.com/in/harshita-shibe-a53488327/)
+**Harshita Shibe**, SDE Intern at Greenbit Solutions · [LinkedIn](https://www.linkedin.com/in/harshita-shibe-a53488327/)
 
-During the internship I built the whole frontend: the UI/UX design, the component architecture, the animations and shader visuals, the product pages, the contact form integration, SEO, and deployment on Hostinger.
+I designed, developed and deployed this official website on my own during my internship:
+
+- **UI/UX design**: the visual identity, the layouts, the interactions and the responsive behaviour
+- **Development**: the React + TypeScript architecture, the components, the animations and shader visuals, the product pages, and the contact form backend
+- **SEO & GEO**: meta tags, structured data, the sitemap, and making the site visible to AI and generative search engines
+- **Deployment**: the production build, Hostinger hosting, the server config (`.htaccess`) and the email setup
 
 ---
 
