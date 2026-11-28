@@ -147,8 +147,8 @@ Built with **React 19 + TypeScript + Vite**, styled with **Tailwind CSS**, anima
 
 ```bash
 # Clone
-git clone https://github.com/HarshitaShibe/Greenbit-Website-Startup-.git
-cd Greenbit-Website-Startup-
+git clone https://github.com/HarshitaShibe/greenbit-official-website.git
+cd greenbit-official-website
 
 # Install dependencies
 npm install
